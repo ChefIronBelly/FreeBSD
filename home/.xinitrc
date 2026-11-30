@@ -9,7 +9,7 @@ xmodmap -e 'clear Lock' -e 'keycode 0x42 = Escape'
 
 xset +dpms
 xset -b
-xset s 1860
+xset s 300
 
 #xset +fp ~/.fonts
 #xset fp rehash
