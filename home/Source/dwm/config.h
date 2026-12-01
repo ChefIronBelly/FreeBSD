@@ -66,6 +66,8 @@ static const char *termcmd[]  = { "st", NULL };
 static const char *surfcmd[]  = { "firefox.sh", NULL };
 static const char *editcmd[]  = { "geany", NULL };
 static const char *somacmd[]  = { "/home/chef/.bin/dmenu_soma.sh", NULL };
+static const char *shotfullcmd[] = { "sh", "-c", "mkdir -p ~/Pictures/scrots && scrot ~/Pictures/scrots/shot-%F_%H-%M-%S.png", NULL };
+static const char *shotselcmd[]  = { "sh", "-c", "mkdir -p ~/Pictures/scrots && scrot -s ~/Pictures/scrots/shot-%F_%H-%M-%S.png", NULL };
 //static const char *wallcmd[]  = { "bud ~/Pictures/Wallpapers", NULL };
 static const char *volup[]    = { "volume.sh",   "+", NULL };
 static const char *voldown[]  = { "volume.sh",   "-", NULL };
@@ -75,14 +77,16 @@ static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	{ MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
 	{ MODKEY|ShiftMask,             XK_Return, spawn,          {.v = termcmd } },
-        { MODKEY|ShiftMask,             XK_f,      spawn,          {.v = surfcmd } },
-        { MODKEY|ShiftMask,             XK_g,      spawn,          {.v = editcmd } },
-        { MODKEY|ShiftMask,             XK_r,      spawn,          {.v = somacmd } },
-//        { MODKEY|ShiftMask,             XK_w,      spawn,          {.v = wallcmd } },    
-        { MODKEY,                       XK_F10,    spawn,		   {.v = volup } },
-        { MODKEY,                       XK_F11,    spawn,          {.v = voldown } },
-        { MODKEY,                       XK_F12,    spawn,          {.v = volmute } },
-        { MODKEY,                       XK_b,      togglebar,      {0} },
+    { MODKEY|ShiftMask,             XK_f,      spawn,          {.v = surfcmd } },
+    { MODKEY|ShiftMask,             XK_g,      spawn,          {.v = editcmd } },
+    { MODKEY|ShiftMask,             XK_r,      spawn,          {.v = somacmd } },
+    { 0,                            XK_Print,  spawn,          {.v = shotfullcmd } },
+	{ ShiftMask,                    XK_Print,  spawn,          {.v = shotselcmd } },
+//  { MODKEY|ShiftMask,             XK_w,      spawn,          {.v = wallcmd } },    
+    { MODKEY,                       XK_F10,    spawn,		   {.v = volup } },
+    { MODKEY,                       XK_F11,    spawn,          {.v = voldown } },
+    { MODKEY,                       XK_F12,    spawn,          {.v = volmute } },
+    { MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
 	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
 	{ MODKEY,                       XK_i,      incnmaster,     {.i = +1 } },
