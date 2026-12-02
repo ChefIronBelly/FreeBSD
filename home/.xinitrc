@@ -18,7 +18,7 @@ xrdb < ~/.Xdefaults
 xsidle.sh lock &
 
 xsetroot -cursor_name left_ptr
-hsetroot -fill ~/Pictures/bladerunner-nord.jpg -blur .5
+hsetroot -fill ~/Pictures/bladerunner-1-nord.jpg -blur .5
 #xsetroot -mod 16 16 -bg "$(xrdb -query | awk '/\*.background/ {print $2}')" -fg "$(xrdb -query | awk '/\*.color8/ {print $2}')"
 #xsetroot -solid "$(xrdb -query | awk '/\*.color8/ {print $2}')"
 #bud /home/chef/Pictures/Wallpapers/11855.jpg
