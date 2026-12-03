@@ -37,7 +37,10 @@ while true; do
         esac
     fi
 
-    xsetroot -name " $(uname)-$(uname -r)${weather}| $(date +"%a %b %d, %I:%M")"
+	osname=$(uname)-$(uname -r)
+	date_str=$(date "+%a %b %d, %I:%M")
+	
+	xsetroot -name "^b#49688e^ $osname ${weather} | $date_str ^d^"
 
     count=$(( (count + 1) % 60 ))
     sleep 60
